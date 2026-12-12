@@ -19,7 +19,7 @@ jobs:
       # Opens and maintains a release pull request. Merging that pull request
       # is what actually cuts a release, so every step below is skipped until
       # release_created is set.
-      - uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7  # v5.0.0
+      - uses: googleapis/release-please-action@668c1de704f17c706ec89857d41bc761a4835d9a  # v5.0.2
         id: release
         with:
           token: ${{ secrets.PORTER_GITHUB_TOKEN }}
