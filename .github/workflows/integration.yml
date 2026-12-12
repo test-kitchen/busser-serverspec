@@ -16,15 +16,8 @@ concurrency:
 
 jobs:
   kitchen:
-    name: "kitchen verify on Ruby ${{ matrix.ruby }}"
+    name: "kitchen verify on Ruby 4.0"
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        # The ends of the supported range. The unit and feature suites already
-        # cover everything in between; this job is about the Test Kitchen
-        # integration, not Ruby compatibility.
-        ruby: ["3.2", "4.0"]
     env:
       # Outside the checkout on purpose. The runners require "bundler/setup",
       # which walks up from the suite looking for a Gemfile -- so a Busser root
@@ -43,10 +36,11 @@ jobs:
       # inside a project's bundle in real use either.
       - uses: ruby/setup-ruby@95ef2b042f9d7a56d8268cba8559e2842e2ad01b  # v1.321.0
         with:
-          ruby-version: ${{ matrix.ruby }}
+          # Kitchen host minimum. ci.yml still tests the guest gem on Ruby 3.2+.
+          ruby-version: "4.0"
 
       - name: Install Test Kitchen
-        run: gem install test-kitchen --no-document --version "~> 4.1"
+        run: gem install test-kitchen --no-document --version ">= 4.1, < 6"
 
       - name: Install this working tree into the Busser root
         run: ./kitchen-preinstall.sh

@@ -18,6 +18,7 @@
 
 require "rake"
 require "rspec/core/rake_task"
+require "shellwords" unless defined?(Shellwords)
 require "rbconfig" unless defined?(RbConfig)
 
 require_relative "rspec_binary"
@@ -28,6 +29,7 @@ RSpec::Core::RakeTask.new(:spec) do |t|
   rspec_bin = Busser::Serverspec::RspecBinary.find
   t.rspec_path = rspec_bin if rspec_bin
   t.rspec_opts = [
+    "--require #{Shellwords.escape(File.join(__dir__, "rspec_config.rb"))}",
     "--color",
     "--format documentation",
     "--default-path #{base_path}",

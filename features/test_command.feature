@@ -45,3 +45,15 @@ Feature: Test command
     1 example, 1 failure
     """
     And the exit status should not be 0
+
+  Scenario: No spec files match the suite pattern
+    Given a file in suite "serverspec" named "localhost/default-spec.rb" with:
+    """
+    raise "This file does not match *_spec.rb"
+    """
+    When I run `busser test serverspec`
+    Then the output should contain:
+    """
+    0 examples, 0 failures
+    """
+    And the exit status should not be 0

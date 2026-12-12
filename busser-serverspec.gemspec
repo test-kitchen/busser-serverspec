@@ -30,7 +30,7 @@ Gem::Specification.new do |spec|
   # test, so both are runtime dependencies rather than development ones.
   spec.add_dependency "busser", ">= 0.9.0"
   spec.add_dependency "rake"
-  spec.add_dependency "rspec-core"
+  spec.add_dependency "rspec-core", ">= 3.6" # fail_if_no_examples
   # serverspec reaches net-ssh through specinfra, which requires logger.
   # logger stopped being a default gem in Ruby 4.0, so without this the
   # suite dies loading spec_helper there.

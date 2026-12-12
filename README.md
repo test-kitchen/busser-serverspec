@@ -12,18 +12,17 @@ than SSH.
 
 ## Status
 
-This gem has been archived. No active maintainers have come forward in the past
-five years and the original maintainer has since pulled the plugin.
-
-We recommend moving to a maintained project for similar functionality, or
-building and running the gem yourself. In particular,
-[kitchen-verifier-shell](https://github.com/higanworks/kitchen-verifier-shell)
-with Serverspec covers the same ground and is configured directly in your
-`kitchen.yml`.
+This plugin supports existing suites that use Test Kitchen's legacy Busser
+verifier. Check the [published gem](https://rubygems.org/gems/busser-serverspec)
+before relying on changes from the main branch. Kitchen installs the published
+version by default.
 
 ## Requirements
 
-Ruby 3.2 or newer, and busser 0.9.0 or newer.
+The Test Kitchen 5 integration targets Ruby 4.0 or newer on the host.
+Busser installs this gem on the guest, which needs Ruby 3.2 or newer and
+Busser 0.9.0 or newer. The guest also needs to satisfy the Ruby requirements
+of the gems selected by the suite.
 
 ## Installation
 
@@ -122,14 +121,13 @@ configure.
 
 ## When nothing runs
 
-If the suite files do not match what this plugin looks for, the run prints one
-line and **exits `0`**:
+If RSpec finds no examples, verification fails. Look for this summary:
 
 ```text
------> Running serverspec test suite
+0 examples, 0 failures
 ```
 
-No tests ran, and nothing said so. Work through these in order:
+Check the following:
 
 1. **Is the directory named `serverspec`?** That name alone selects this plugin.
    `serverspecs/`, `tests/` or anything else is not picked up.
